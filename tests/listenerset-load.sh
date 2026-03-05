@@ -54,8 +54,8 @@ templates:
       {{ range \$gw := \$.gateways }}
       {{ \$spl := split "/" \$gw }}
       - name: {{\$.Name}}-{{\$spl._1}}
-        kind: XListenerSet
-        group: gateway.networking.x-k8s.io
+        kind: ListenerSet
+        group: gateway.networking.k8s.io
       {{ end }}
       rules:
         - backendRefs:
@@ -71,8 +71,8 @@ templates:
     #refresh=false
     {{ range \$gw := .gateways }}
     {{ \$spl := split "/" \$gw }}
-    apiVersion: gateway.networking.x-k8s.io/v1alpha1
-    kind: XListenerSet
+    apiVersion: gateway.networking.k8s.io/v1
+    kind: ListenerSet
     metadata:
       name: {{\$.Name}}-{{\$spl._1}}
     spec:

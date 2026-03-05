@@ -3,7 +3,7 @@
 WD=$(dirname "$0")
 WD=$(cd "$WD"; pwd)
 
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/experimental-install.yaml --server-side
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.0/experimental-install.yaml --server-side
 
 helm upgrade --install --create-namespace --namespace envoy-gateway-system --version v1.5.3 eg oci://docker.io/envoyproxy/gateway-helm \
   --set config.envoyGateway.provider.kubernetes.deploy.type=GatewayNamespace \

@@ -348,7 +348,7 @@ Overall, aside from Nginx due to its lack of connection pooling, all three imple
 In the [route scale](#route-scale) test, we created lots of HTTP routes.
 However, in many cases users have lots of different HTTPS *domains*.
 
-Gateway API newly supports this use case with the `XListenerSet` API; the `X` is for "experimental.
+Gateway API supports this use case with the `ListenerSet` API, which graduated to GA in Gateway API v1.5.0 (previously `XListenerSet` in the experimental channel).
 Unfortunately, only two of the implementations (Agentgateway and Istio) currently support this API, so the test is focused only on these two.
 
 To run the test: `./tests/listenerset-load.sh <namespace count> <listenerset per namespace>`.
@@ -373,7 +373,7 @@ Interestingly, Nginx and Envoy Gateway are pretty heavily loaded here, despite h
 
 ![](./imgs/listener-set-scale-dp.png "ListenerSet scale - zooming in")
 
-As other implementations pick up support for XListenerSet, I look forward to including them in future tests!
+As other implementations pick up support for ListenerSet, I look forward to including them in future tests!
 
 ### Backend failover test
 
